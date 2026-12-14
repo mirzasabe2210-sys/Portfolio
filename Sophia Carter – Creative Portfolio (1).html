@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sophia Carter – Creative Portfolio</title>
+<meta name="claude:search" content="A single-page creative portfolio for a designer and photographer named Sophia Carter. Visitors browse three featured projects, read about her skills and send a message through a contact form. Warm cream, beige and dark chocolate palette with serif headlines, in the style of an editorial lookbook.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📷%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe7; --surface:#fbf7f2; --sand:#ecdfd2; --line:#dccdbd;
+  --ink:#2c1810; --muted:#6f5a4d; --accent:#a67c5b; --btn:#3a2217; --btnText:#fbf7f2;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:18px; --shadow:0 18px 40px -22px rgba(44,24,16,.45);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1d120c; --surface:#26180f; --sand:#33211a; --line:#4a3427;
+  --ink:#f3e9de; --muted:#c4af9d; --accent:#d1a47e; --btn:#f3e9de; --btnText:#2c1810;}}
+:root[data-theme="dark"]{--bg:#1d120c; --surface:#26180f; --sand:#33211a; --line:#4a3427;
+  --ink:#f3e9de; --muted:#c4af9d; --accent:#d1a47e; --btn:#f3e9de; --btnText:#2c1810;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:var(--btnText);padding:.5rem 1rem;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s}
+header.nav.stuck{border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-family:var(--serif);font-size:1.45rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.links{display:flex;gap:2.2rem;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-size:.9rem;color:var(--muted);padding:.4rem 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a.on{color:var(--ink);border-color:var(--ink)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--ink)}
+.burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.7rem;background:var(--btn);color:var(--btnText);border:0;border-radius:999px;
+  padding:.95rem 1.8rem;font:500 .92rem var(--sans);text-decoration:none;cursor:pointer;
+  transition:transform .25s,box-shadow .25s}
+.btn svg{transition:transform .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:hover svg{transform:translateX(4px)}
+.link{display:inline-flex;gap:.5rem;align-items:center;text-decoration:none;font-size:.9rem;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* Hero */
+.hero{padding:140px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(3.6rem,8.4vw,6.6rem);margin:1rem 0 1.6rem}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--accent)}
+.lead{max-width:34ch;color:var(--muted);margin-bottom:2.2rem;font-size:1.06rem}
+.tag{color:var(--accent);font-size:.85rem;letter-spacing:.06em}
+.frame{position:relative;border-radius:var(--r);aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shadow);background:var(--sand)}
+.frame svg{width:100%;height:100%;display:block}
+.hero .pic{position:relative;margin-left:auto;width:min(440px,100%)}
+.hero .pic::before{content:"";position:absolute;inset:7% 8% -5% -8%;background:var(--sand);border-radius:var(--r);z-index:-1}
+.hero .pic{isolation:isolate}
+.heart{position:absolute;right:-30px;top:12%;width:72px;color:var(--accent)}
+.load{opacity:0;transform:translateY(16px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+.load:nth-child(2){animation-delay:.12s}.load:nth-child(3){animation-delay:.24s}.load:nth-child(4){animation-delay:.36s}
+@keyframes in{to{opacity:1;transform:none}}
+
+/* Sections */
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.6rem;flex-wrap:wrap}
+h2{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.projects{background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.card{all:unset;display:block;cursor:pointer;border-radius:var(--r)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.card .frame{aspect-ratio:1/1;box-shadow:none}
+.card .frame svg{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .frame svg{transform:scale(1.06)}
+.card h3{font-size:1.65rem;margin:1.1rem 0 .15rem}
+.card small{color:var(--muted);font-size:.85rem}
+.card .more{float:right;margin-top:-2.1rem;opacity:0;transform:translateX(-8px);transition:.3s;color:var(--accent)}
+.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+.about .frame{max-width:400px}
+.about .pic{position:relative;isolation:isolate}
+.about .pic::before{content:"";position:absolute;inset:8% -8% -6% 8%;background:var(--sand);border-radius:var(--r);z-index:-1}
+.about h2{margin:.8rem 0 1.4rem;max-width:12ch}
+.about p.t{color:var(--muted);max-width:46ch}
+.skills{list-style:none;padding:0;margin:2.4rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.skills li{text-align:center;font-size:.85rem;color:var(--muted)}
+.skills svg{display:block;margin:0 auto .6rem;width:30px;height:30px;color:var(--accent);transition:transform .3s}
+.skills li:hover svg{transform:translateY(-4px)}
+
+/* Contact */
+.contact{background:var(--surface)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem}
+.contact h2{margin:.8rem 0 1.2rem}
+.contact .t{color:var(--muted);max-width:34ch}
+.social{display:flex;gap:.8rem;margin-top:2rem}
+.social a,.foot-social a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s,transform .25s}
+.social a:hover,.foot-social a:hover{background:var(--btn);color:var(--btnText);transform:translateY(-2px)}
+form{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr}
+.f{display:grid;gap:.4rem}.f.full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted)}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;width:100%;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.err{color:#b4402f;font-size:.82rem;min-height:1.1em}
+:root[data-theme="dark"] .err{color:#ef8f7e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ef8f7e}}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#b4402f}
+.status{grid-column:1/-1;padding:1rem 1.2rem;border-radius:12px;background:var(--sand);display:none}
+.status.show{display:block}
+.send{grid-column:1/-1;justify-self:start}
+
+/* Footer */
+footer{padding:56px 0 40px;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.foot ul{display:flex;gap:1.6rem;list-style:none;padding:0;margin:0;flex-wrap:wrap}
+.foot ul a{text-decoration:none;color:var(--muted);font-size:.9rem}.foot ul a:hover{color:var(--ink)}
+.foot-social{display:flex;gap:.6rem}
+.copy{color:var(--muted);font-size:.82rem;margin-top:2rem}
+
+/* Modal */
+dialog{border:0;padding:0;border-radius:24px;background:var(--surface);color:var(--ink);width:min(880px,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(30,15,8,.55);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.m{display:grid;grid-template-columns:1fr 1fr}
+.m .frame{aspect-ratio:auto;height:100%;min-height:320px;border-radius:0;box-shadow:none}
+.m .body{padding:2.4rem 2rem}
+.m h3{font-size:2.3rem;margin:.4rem 0 1rem}
+.m p{color:var(--muted)}
+.m ul{padding-left:1.1rem;color:var(--muted);margin:1.2rem 0 1.6rem}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);cursor:pointer;font-size:1.3rem;z-index:2}
+
+/* Scroll reveal (only active when JS runs) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{padding-top:112px}
+  .hero-grid,.about-grid,.contact-grid,.m{grid-template-columns:1fr;gap:3rem}
+  .hero .pic{margin:0 auto;order:-1;width:min(340px,86%)}
+  .heart{right:-20px;width:54px}
+  .grid{grid-template-columns:1fr;max-width:480px;margin-inline:auto}
+  .about .frame{margin-inline:auto}
+  section{padding:72px 0}
+  .m .frame{min-height:240px;aspect-ratio:16/10;height:auto}
+  .burger{display:block}
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:.5rem 1.25rem 1.2rem;border-bottom:1px solid var(--line);
+    display:none}
+  .links.open{display:flex}
+  .links a{display:block;padding:.9rem 0;font-size:1rem}
+}
+@media (max-width:560px){form{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr);gap:1.6rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.load{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home">Sophia Carter</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <ul class="links" id="menu">
+      <li><a href="#home" class="on">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home" style="padding-bottom:96px">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="tag load">Creative portfolio</p>
+      <h1 class="load">Hi, I’m <em>Sophia</em></h1>
+      <p class="lead load">I’m a designer and photographer who tells stories through brand identities, editorial images and travel journals that connect people to meaningful experiences.</p>
+      <a class="btn load" href="#portfolio">View my work <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>
+    </div>
+    <div class="pic load">
+      <div class="frame" role="img" aria-label="Illustrated portrait of Sophia resting her chin on her hand beside a laptop">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="hw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c4ae"/><stop offset="1" stop-color="#bfa089"/></linearGradient></defs>
+          <rect width="400" height="500" fill="url(#hw)"/>
+          <rect x="300" width="100" height="500" fill="#ece1d4"/>
+          <path d="M60 330c-20-70 10-140 50-160-10 50-5 110 20 160z" fill="#6d7a5c"/>
+          <path d="M40 330c10-50 40-100 60-110-5 40 0 80 10 110z" fill="#5a674b"/>
+          <rect x="0" y="400" width="400" height="100" fill="#8a5a3b"/>
+          <rect x="40" y="384" width="150" height="18" rx="3" fill="#2c1810"/><rect x="48" y="368" width="134" height="18" rx="3" fill="#7b4a2f"/>
+          <path d="M100 400l25-120h130l-20 120z" fill="#9a9a9a" opacity=".85"/>
+          <path d="M150 500c-10-90 10-190 85-215 70 15 110 100 110 215z" fill="#f4ece2"/>
+          <path d="M215 290c5-25 20-40 38-40 18 0 30 15 28 40-10 20-45 20-66 0z" fill="#e3b9a0"/>
+          <circle cx="262" cy="200" r="44" fill="#e8c2a8"/>
+          <path d="M215 195c-10-50 40-80 80-60 20 12 22 40 8 55-20-25-50-30-88 5z" fill="#4a2c1c"/>
+          <circle cx="262" cy="130" r="22" fill="#4a2c1c"/>
+          <path d="M290 242c-30 30-60 40-80 20 10 50 60 50 95 20z" fill="#e8c2a8"/>
+          <rect x="340" y="395" width="46" height="34" rx="6" fill="#fbf7f2"/>
+        </svg>
+      </div>
+      <svg class="heart" viewBox="0 0 80 70" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M40 62C14 42 4 28 10 16c6-12 24-10 30 4 6-14 24-16 30-4 6 12-4 26-30 46z"/><path d="M-20 72c30 4 50 0 62-10"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="portfolio">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Featured projects</h2>
+      <a class="link" href="#contact">Start a project</a>
+    </div>
+    <div class="grid">
+      <button class="card rv" data-project="0" aria-haspopup="dialog">
+        <div class="frame">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="400" fill="#d9c3a8"/><path d="M0 0h400v140c-90 30-200-20-400 40z" fill="#e8d6bf"/>
+            <g stroke="#7a6a4f" stroke-width="1.2" fill="none" opacity=".55"><path d="M300 20c-20 50-30 90-30 150M300 20c10 40 40 70 70 100M290 70c-30 0-50 20-60 40M295 110c30-5 55 10 70 30"/></g>
+            <g transform="rotate(-12 240 260)"><rect x="170" y="190" width="190" height="170" rx="6" fill="#f4ede3"/><path d="M190 230h140M190 255h140M190 280h100" stroke="#d3c4b2" stroke-width="2"/></g>
+            <path d="M110 340l150-140" stroke="#2c1810" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="130" cy="210" rx="78" ry="26" fill="#efe6da"/><ellipse cx="130" cy="200" rx="60" ry="42" fill="#fbf7f2"/>
+            <ellipse cx="130" cy="188" rx="46" ry="18" fill="#a87650"/><ellipse cx="130" cy="186" rx="38" ry="13" fill="#c49a73"/>
+          </svg>
+        </div>
+        <h3>Brand Identity</h3><small>Graphic Design</small>
+        <svg class="more" width="20" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg>
+      </button>
+      <button class="card rv" data-project="1" aria-haspopup="dialog" style="transition-delay:.1s">
+        <div class="frame">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="400" fill="#e6d9cb"/>
+            <rect x="250" y="0" width="100" height="320" fill="#f6f0e8"/><path d="M262 0c-6 100-4 200 0 320M290 0v320M330 0c4 100 4 200 0 320" stroke="#e1d4c4" stroke-width="3" fill="none"/>
+            <rect x="40" y="50" width="100" height="120" fill="#cdb79f"/><rect x="52" y="62" width="76" height="96" fill="#7c8a6a"/><path d="M90 158v-60m0 30c-18-4-26-18-24-30m24 30c18-4 26-18 24-30" stroke="#f1eadf" stroke-width="3" fill="none"/>
+            <rect x="0" y="290" width="400" height="110" fill="#d3bfa8"/>
+            <rect x="30" y="230" width="230" height="110" rx="10" fill="#f9f4ec"/><rect x="40" y="200" width="100" height="50" rx="14" fill="#ece0d1"/><rect x="150" y="205" width="100" height="45" rx="14" fill="#c9b49d"/>
+            <rect x="285" y="250" width="60" height="70" fill="#8a5a3b"/><path d="M290 250l10-50h40l10 50z" fill="#f2e6d4"/><rect x="313" y="255" width="4" height="65" fill="#5b3a26"/>
+            <rect x="280" y="310" width="70" height="46" fill="#e9dccb"/>
+          </svg>
+        </div>
+        <h3>Editorial Series</h3><small>Photography</small>
+        <svg class="more" width="20" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg>
+      </button>
+      <button class="card rv" data-project="2" aria-haspopup="dialog" style="transition-delay:.2s">
+        <div class="frame">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd0d8"/><stop offset="1" stop-color="#f1dccb"/></linearGradient></defs>
+            <rect width="400" height="400" fill="url(#sk)"/>
+            <rect y="190" width="400" height="210" fill="#5b8aa0"/><path d="M0 230h400M0 260h400" stroke="#8cb0c1" stroke-width="2" opacity=".6"/>
+            <path d="M170 150c60-30 150-60 230-60v300H250c-30-80-90-130-80-240z" fill="#7a735a"/>
+            <g fill="#eadbc6"><rect x="260" y="170" width="34" height="26"/><rect x="300" y="150" width="40" height="30"/><rect x="340" y="130" width="40" height="30"/><rect x="250" y="210" width="40" height="28"/><rect x="296" y="195" width="46" height="32"/><rect x="346" y="175" width="44" height="34"/><rect x="290" y="245" width="50" height="32"/><rect x="346" y="225" width="46" height="36"/></g>
+            <g fill="#c98363"><rect x="260" y="166" width="34" height="5"/><rect x="300" y="146" width="40" height="5"/><rect x="346" y="171" width="44" height="5"/></g>
+            <path d="M0 400v-50c40-20 70 0 100-12 40-14 70 10 120-4l-10 66z" fill="#4a6b3f"/>
+            <g fill="#d86b5c"><circle cx="40" cy="352" r="9"/><circle cx="72" cy="344" r="8"/><circle cx="104" cy="352" r="9"/><circle cx="140" cy="360" r="8"/></g>
+            <g fill="#e8a39a"><circle cx="56" cy="364" r="7"/><circle cx="122" cy="346" r="7"/></g>
+          </svg>
+        </div>
+        <h3>Travel Journal</h3><small>Photo &amp; Writing</small>
+        <svg class="more" width="20" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="pic rv">
+      <div class="frame" role="img" aria-label="Illustrated portrait of Sophia holding a camera">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="500" fill="#d6c6b6"/><rect x="250" y="70" width="110" height="130" fill="#e7dccf"/><rect x="266" y="86" width="34" height="42" fill="#b99a7e"/><rect x="310" y="96" width="34" height="42" fill="#a98568"/>
+          <path d="M20 330c-6-50 20-90 40-100 0 40 10 70 14 100z" fill="#6d7a5c"/>
+          <rect x="0" y="380" width="400" height="120" fill="#efe6da"/>
+          <path d="M80 470c-20-70 10-150 70-170h110c50 20 70 100 60 170z" fill="#6b4130"/>
+          <path d="M60 500c20-40 60-55 90-60l60 20 60-20c40 10 70 30 90 60z" fill="#f2eadf"/>
+          <circle cx="205" cy="190" r="46" fill="#e8c2a8"/>
+          <path d="M160 190c-10-55 45-80 85-55 20 14 18 38 12 54-28-30-60-28-97 1z" fill="#4a2c1c"/><circle cx="205" cy="128" r="20" fill="#4a2c1c"/>
+          <rect x="165" y="215" width="86" height="64" rx="10" fill="#222"/><circle cx="208" cy="248" r="22" fill="#3b3b3b"/><circle cx="208" cy="248" r="13" fill="#111"/><rect x="170" y="206" width="30" height="12" rx="3" fill="#333"/>
+          <ellipse cx="160" cy="262" rx="18" ry="14" fill="#e8c2a8"/><ellipse cx="256" cy="262" rx="18" ry="14" fill="#e8c2a8"/>
+        </svg>
+      </div>
+    </div>
+    <div class="rv">
+      <p class="tag">About me</p>
+      <h2>Turning ideas into beautiful experiences</h2>
+      <p class="t">I’m a creative mind with a love for simplicity, aesthetics and meaningful details. My work blends strategy and craft to create visuals that inspire and leave a lasting impression.</p>
+      <ul class="skills">
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 10h5l2-3h10l2 3h5v16H4z"/><circle cx="16" cy="17" r="5"/></svg>Photography</li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M6 26l2-7L22 5l5 5L13 24z"/><path d="M19 8l5 5"/></svg>Design</li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="6" y="7" width="20" height="14" rx="1.5"/><path d="M3 25h26"/></svg>Creative strategy</li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M16 27C6 19 4 13 7 9c3-4 8-3 9 1 1-4 6-5 9-1 3 4 1 10-9 18z"/></svg>Storytelling</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <h2>Let’s create something beautiful</h2>
+      <p class="t">Tell me about your project, your timeline and what you have in mind. I’ll reply by email.</p>
+      <div class="social" aria-label="Social media">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M11 8c3-1 5 1 4 4s-3 3-4 1M10.5 9.5L9 20"/></svg></a>
+        <a href="https://behance.net" target="_blank" rel="noopener" aria-label="Behance"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h6a3 3 0 010 6H3zM3 12h7a3 3 0 010 6H3zM14 15h7c0-3-2-4-3.5-4S14 12 14 15zM15 7h5"/></svg></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7m0 3c0-3 5-3 5 0v4"/></svg></a>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
+      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email"></span></div>
+      <div class="f full"><label for="subject">Subject</label><input id="subject" name="subject" required><span class="err" id="e-subject"></span></div>
+      <div class="f full"><label for="message">Message</label><textarea id="message" name="message" required></textarea><span class="err" id="e-message"></span></div>
+      <button class="btn send" type="submit">Send message <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 6h16M11 1l5 5-5 5"/></svg></button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#home">Sophia Carter</a>
+      <ul>
+        <li><a href="#home">Home</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="foot-social">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M11 8c3-1 5 1 4 4s-3 3-4 1M10.5 9.5L9 20"/></svg></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M12 17v-7m0 3c0-3 5-3 5 0v4"/></svg></a>
+      </div>
+    </div>
+    <p class="copy">© <span id="yr">2026</span> Sophia Carter. All rights reserved.</p>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <button class="x" id="close" aria-label="Close project details">×</button>
+  <div class="m">
+    <div class="frame" id="m-art" aria-hidden="true"></div>
+    <div class="body">
+      <p class="tag" id="m-cat"></p>
+      <h3 id="m-title"></h3>
+      <p id="m-text"></p>
+      <ul id="m-list"></ul>
+      <a class="btn" href="#contact" id="m-cta">Talk about a project</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var CONTACT_EMAIL="hello@example.com"; /* change to your real address */
+  document.documentElement.classList.add("js");
+  $("#yr").textContent=new Date().getFullYear();
+
+  /* Header: border on scroll, mobile menu, active link */
+  var nav=$("#nav"), burger=$("#burger"), menu=$("#menu");
+  window.addEventListener("scroll",function(){nav.classList.toggle("stuck",window.scrollY>10)},{passive:true});
+  burger.addEventListener("click",function(){
+    var open=menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded",open);
+    burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+  });
+  $$("a",menu).forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");burger.setAttribute("aria-expanded","false")})});
+  var secs=["home","portfolio","about","contact"].map(function(id){return document.getElementById(id)});
+  if("IntersectionObserver" in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){$$("a",menu).forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}
+    })},{rootMargin:"-45% 0px -50% 0px"});
+    secs.forEach(function(s){spy.observe(s)});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}})},{threshold:.15});
+    $$(".rv").forEach(function(el){rv.observe(el)});
+  } else { $$(".rv").forEach(function(el){el.classList.add("in")}) }
+
+  /* Project details */
+  var projects=[
+    {cat:"Graphic design",title:"Brand Identity",text:"A calm, tactile identity system built around natural textures and a restrained palette, designed to feel handmade and consistent everywhere it appears.",list:["Logo and wordmark","Colour and type system","Stationery and packaging"]},
+    {cat:"Photography",title:"Editorial Series",text:"A series of interior and still-life photographs shot in soft window light, focused on quiet moments and the details that make a space feel lived in.",list:["Natural-light photography","Art direction and styling","Retouching and sequencing"]},
+    {cat:"Photo & writing",title:"Travel Journal",text:"A visual diary pairing coastal photographs with short written reflections, made to be read slowly and revisited.",list:["Location photography","Essays and captions","Layout and publication design"]}
+  ];
+  var modal=$("#modal"), last=null;
+  $$(".card").forEach(function(card){
+    card.addEventListener("click",function(){
+      var p=projects[+card.dataset.project]; last=card;
+      $("#m-art").innerHTML=$(".frame",card).innerHTML;
+      $("#m-cat").textContent=p.cat; $("#m-title").textContent=p.title; $("#m-text").textContent=p.text;
+      $("#m-list").innerHTML=p.list.map(function(i){return "<li>"+i+"</li>"}).join("");
+      if(typeof modal.showModal==="function"){modal.showModal()}else{modal.setAttribute("open","")}
+    });
+  });
+  function closeModal(){modal.close?modal.close():modal.removeAttribute("open");if(last)last.focus()}
+  $("#close").addEventListener("click",closeModal);
+  $("#m-cta").addEventListener("click",function(){closeModal()});
+  modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
+
+  /* Contact form */
+  var form=$("#form"), status=$("#status");
+  var rules={
+    name:function(v){return v.trim().length<2?"Enter your name (at least 2 characters).":""},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?"":"Enter a valid email address, like name@example.com."},
+    subject:function(v){return v.trim().length<3?"Add a short subject.":""},
+    message:function(v){return v.trim().length<10?"Write at least 10 characters so I know how to help.":""}
+  };
+  function check(name){
+    var el=form.elements[name], msg=rules[name](el.value);
+    $("#e-"+name).textContent=msg; el.setAttribute("aria-invalid",msg?"true":"false"); return !msg;
+  }
+  Object.keys(rules).forEach(function(n){
+    form.elements[n].addEventListener("blur",function(){check(n)});
+    form.elements[n].addEventListener("input",function(){if(form.elements[n].getAttribute("aria-invalid")==="true")check(n)});
+  });
+  form.addEventListener("submit",function(e){
+    e.preventDefault(); status.className="status";
+    var bad=Object.keys(rules).filter(function(n){return !check(n)});
+    if(bad.length){
+      form.elements[bad[0]].focus();
+      status.textContent="Please fix the "+bad.length+" highlighted field"+(bad.length>1?"s":"")+" and send again.";
+      status.classList.add("show"); return;
+    }
+    var f=form.elements;
+    var url="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent(f.subject.value.trim())+
+      "&body="+encodeURIComponent(f.message.value.trim()+"\n\n– "+f.name.value.trim()+" ("+f.email.value.trim()+")");
+    status.textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". Your email app is opening with your message ready to send.";
+    status.classList.add("show");
+    window.location.href=url; form.reset();
+  });
+})();
+</script>
+</body>
+</html>
